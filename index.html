@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Listening Plan — Band 6 → 8.0+ (T3·T5·T7)</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f0e;
+    --surface: #161918;
+    --surface2: #1e2220;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #e8ebe9;
+    --muted: #7a8a80;
+    --dim: #3d4a42;
+    --green: #4ade80;
+    --green-bg: rgba(74,222,128,0.08);
+    --green-dim: rgba(74,222,128,0.15);
+    --amber: #fbbf24;
+    --amber-bg: rgba(251,191,36,0.08);
+    --blue: #60a5fa;
+    --blue-bg: rgba(96,165,250,0.08);
+    --coral: #fb7185;
+    --coral-bg: rgba(251,113,133,0.08);
+    --teal: #2dd4bf;
+    --teal-bg: rgba(45,212,191,0.08);
+    --purple: #a78bfa;
+    --purple-bg: rgba(167,139,250,0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Mono', monospace; font-size: 13px; line-height: 1.6; min-height: 100vh; }
+
+  .hero { padding: 48px 32px 32px; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -60px; right: -60px; width: 320px; height: 320px; background: radial-gradient(circle, rgba(74,222,128,0.06) 0%, transparent 70%); pointer-events: none; }
+  .hero-tag { font-size: 10px; letter-spacing: 0.15em; color: var(--green); text-transform: uppercase; margin-bottom: 12px; }
+  .hero h1 { font-family: 'Fraunces', serif; font-size: clamp(28px, 4vw, 46px); font-weight: 300; color: var(--text); line-height: 1.15; margin-bottom: 10px; }
+  .hero h1 em { font-style: italic; color: var(--green); }
+  .hero-sub { color: var(--muted); font-size: 12px; }
+  .hero-meta { display: flex; gap: 24px; margin-top: 24px; flex-wrap: wrap; }
+  .meta-pill { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid var(--border2); border-radius: 2px; font-size: 11px; color: var(--muted); background: var(--surface); }
+  .meta-pill strong { color: var(--text); }
+
+  .progress-bar { height: 2px; background: var(--dim); margin: 0; position: relative; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--green), var(--teal)); transition: width 0.4s ease; }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  .phase-nav { display: flex; gap: 2px; padding: 16px 24px; border-bottom: 1px solid var(--border); background: var(--bg); position: sticky; top: 0; z-index: 100; }
+  .phase-btn { padding: 6px 16px; border: 1px solid transparent; background: transparent; color: var(--muted); font-family: 'DM Mono', monospace; font-size: 11px; cursor: pointer; letter-spacing: 0.05em; transition: all 0.15s; border-radius: 1px; }
+  .phase-btn:hover { color: var(--text); border-color: var(--border2); }
+  .phase-btn.active { color: var(--green); border-color: var(--green); background: var(--green-bg); }
+
+  .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1px; background: var(--border); border-bottom: 1px solid var(--border); }
+  .stat-box { background: var(--bg); padding: 20px 24px; }
+  .stat-label { font-size: 10px; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
+  .stat-val { font-family: 'Fraunces', serif; font-size: 28px; font-weight: 300; color: var(--text); }
+  .stat-val small { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; padding: 16px 24px; border-bottom: 1px solid var(--border); font-size: 11px; color: var(--muted); }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  .phase-section { border-bottom: 1px solid var(--border); }
+  .phase-header { padding: 20px 24px 12px; display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .phase-title { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 300; font-style: italic; color: var(--text); }
+  .phase-range { font-size: 11px; color: var(--muted); }
+
+  .week-wrap { border-top: 1px solid var(--border); }
+  .week-toggle { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; background: transparent; border: none; color: var(--muted); font-family: 'DM Mono', monospace; font-size: 11px; cursor: pointer; text-align: left; transition: background 0.15s; letter-spacing: 0.05em; }
+  .week-toggle:hover { background: var(--surface); color: var(--text); }
+  .week-toggle .wt-left { display: flex; align-items: center; gap: 12px; }
+  .week-toggle .wt-right { display: flex; align-items: center; gap: 12px; }
+  .week-num { color: var(--dim); }
+  .week-dates { color: var(--muted); }
+  .week-pct { color: var(--green); min-width: 36px; text-align: right; }
+  .mini-bar { width: 48px; height: 2px; background: var(--dim); border-radius: 1px; overflow: hidden; }
+  .mini-fill { height: 100%; background: var(--green); transition: width 0.3s; }
+  .chevron { transition: transform 0.2s; font-style: normal; }
+  .chevron.open { transform: rotate(180deg); }
+
+  .days-wrap { display: none; overflow: hidden; }
+  .days-wrap.open { display: block; }
+  .day-table { width: 100%; border-collapse: collapse; }
+  .day-row { border-top: 1px solid var(--border); }
+  .day-row:hover { background: var(--surface); }
+  .day-row.done-row { opacity: 0.45; }
+  .day-row td { padding: 11px 10px; vertical-align: top; }
+  .day-row td:first-child { padding-left: 24px; }
+  .day-row td:last-child { padding-right: 24px; }
+
+  .col-date { width: 80px; color: var(--muted); font-size: 11px; white-space: nowrap; }
+  .col-dow { width: 30px; font-size: 10px; color: var(--dim); }
+  .col-type { width: 110px; }
+  .col-supplement { width: 260px; }
+  .col-check { width: 36px; text-align: center; }
+
+  .task-primary { color: var(--text); font-size: 12px; font-weight: 500; }
+  .task-sub { color: var(--muted); font-size: 11px; margin-top: 2px; }
+
+  .type-tag { display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 1px; letter-spacing: 0.05em; white-space: nowrap; }
+
+  .supplement-item { font-size: 11px; color: var(--muted); display: flex; align-items: flex-start; gap: 6px; margin-bottom: 3px; }
+  .supplement-item:last-child { margin-bottom: 0; }
+  .supp-icon { color: var(--teal); flex-shrink: 0; margin-top: 1px; }
+
+  .check-btn { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--dim); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; color: transparent; font-size: 11px; transition: all 0.15s; margin: 0 auto; }
+  .check-btn:hover { border-color: var(--green); color: var(--green); }
+  .check-btn.done { background: var(--green); border-color: var(--green); color: #0d0f0e; }
+
+  .t-form { background: rgba(96,165,250,0.1); color: var(--blue); }
+  .t-note { background: rgba(45,212,191,0.1); color: var(--teal); }
+  .t-mc { background: rgba(167,139,250,0.1); color: var(--purple); }
+  .t-match { background: rgba(251,191,36,0.1); color: var(--amber); }
+  .t-map { background: rgba(74,222,128,0.1); color: var(--green); }
+  .t-sent { background: rgba(251,113,133,0.1); color: var(--coral); }
+  .t-flow { background: rgba(45,212,191,0.12); color: var(--teal); }
+  .t-test { background: rgba(251,113,133,0.15); color: var(--coral); border: 1px solid rgba(251,113,133,0.25); }
+  .t-review { background: rgba(251,191,36,0.1); color: var(--amber); }
+  .t-rest { background: var(--surface2); color: var(--muted); }
+  .t-mixed { background: rgba(167,139,250,0.1); color: var(--purple); }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--dim); border-radius: 2px; }
+
+  .p1-goal { background: rgba(96,165,250,0.1); color: var(--blue); padding: 3px 12px; border-radius: 2px; font-size: 11px; }
+  .p2-goal { background: rgba(251,191,36,0.1); color: var(--amber); padding: 3px 12px; border-radius: 2px; font-size: 11px; }
+  .p3-goal { background: rgba(74,222,128,0.1); color: var(--green); padding: 3px 12px; border-radius: 2px; font-size: 11px; }
+
+  .dow-badge { font-size: 9px; padding: 1px 5px; border-radius: 1px; margin-left: 4px; background: var(--surface2); color: var(--dim); letter-spacing: 0.05em; }
+  .dow-t3 { background: rgba(96,165,250,0.1); color: var(--blue); }
+  .dow-t5 { background: rgba(45,212,191,0.1); color: var(--teal); }
+  .dow-t7 { background: rgba(74,222,128,0.1); color: var(--green); }
+
+  @media (max-width: 680px) {
+    .col-supplement { display: none; }
+    .hero { padding: 32px 16px 24px; }
+    .phase-nav { padding-left: 16px; padding-right: 16px; overflow-x: auto; }
+    .legend { padding: 12px 16px; }
+    .col-type { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">// ielts listening roadmap · thứ 3 · thứ 5 · thứ 7</div>
+  <h1>Band 6 → <em>8.0+</em></h1>
+  <p class="hero-sub">02 tháng 6 — 29 tháng 8, 2026 · 39 buổi học · chỉ Thứ 3, Thứ 5, Thứ 7</p>
+  <div class="hero-meta">
+    <div class="meta-pill"><strong>39</strong> buổi</div>
+    <div class="meta-pill"><strong>3</strong> giai đoạn</div>
+    <div class="meta-pill"><strong>7</strong> dạng bài</div>
+    <div class="meta-pill" id="done-pill"><strong id="done-count">0</strong> / 39 hoàn thành</div>
+  </div>
+</div>
+
+<div class="progress-bar">
+  <div class="progress-fill" id="main-progress" style="width:0%"></div>
+</div>
+
+<div class="phase-nav" id="phase-nav">
+  <button class="phase-btn active" onclick="filterPhase(0)">Tất cả</button>
+  <button class="phase-btn" onclick="filterPhase(1)">P1 — Nền tảng</button>
+  <button class="phase-btn" onclick="filterPhase(2)">P2 — Nâng cao</button>
+  <button class="phase-btn" onclick="filterPhase(3)">P3 — Chiến thuật</button>
+</div>
+
+<div class="stats-row">
+  <div class="stat-box"><div class="stat-label">Hoàn thành</div><div class="stat-val" id="s-done">0 <small>buổi</small></div></div>
+  <div class="stat-box"><div class="stat-label">Tiến độ</div><div class="stat-val" id="s-pct">0<small>%</small></div></div>
+  <div class="stat-box"><div class="stat-label">Còn lại</div><div class="stat-val" id="s-left">39 <small>buổi</small></div></div>
+  <div class="stat-box"><div class="stat-label">Mục tiêu hiện tại</div><div class="stat-val" id="s-target" style="font-size:20px">29<small>/40</small></div></div>
+</div>
+
+<div class="legend">
+  <span class="legend-item"><span class="legend-dot" style="background:var(--blue)"></span>Form/Note</span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--purple)"></span>Multiple Choice</span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--amber)"></span>Matching</span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--green)"></span>Map/Plan</span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--coral)"></span>Sentence Completion</span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--teal)"></span>Flow/Table</span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--coral)"></span>Thi thử</span>
+</div>
+
+<div id="plan-body"></div>
+
+<script>
+const STORAGE_KEY = 'ielts_plan_t3t5t7_v1';
+let done = {};
+try { done = JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}'); } catch(e){}
+
+const S = (icon, text) => `<div class="supplement-item"><span class="supp-icon">${icon}</span><span>${text}</span></div>`;
+
+const DOW_MAP = {
+  '02/06':'T3','04/06':'T5','06/06':'T7',
+  '09/06':'T3','11/06':'T5','13/06':'T7',
+  '16/06':'T3','18/06':'T5','20/06':'T7',
+  '23/06':'T3','25/06':'T5','27/06':'T7',
+  '30/06':'T3','02/07':'T5','04/07':'T7',
+  '07/07':'T3','09/07':'T5','11/07':'T7',
+  '14/07':'T3','16/07':'T5','18/07':'T7',
+  '21/07':'T3','23/07':'T5','25/07':'T7',
+  '28/07':'T3','30/07':'T5','01/08':'T7',
+  '04/08':'T3','06/08':'T5','08/08':'T7',
+  '11/08':'T3','13/08':'T5','15/08':'T7',
+  '18/08':'T3','20/08':'T5','22/08':'T7',
+  '25/08':'T3','27/08':'T5','29/08':'T7'
+};
+
+const PLAN = [
+{w:1, phase:1},
+{date:'02/06', type:'t-test', label:'Khởi động', task:'Chẩn đoán điểm xuất phát', note:'Cambridge 13 Test 1 — ghi lại từng lỗi theo dạng bài', supp: S('📖','Đọc transcript sau khi làm xong') + S('📝','Lập bảng: Dạng bài | Số câu sai | Lý do'), phase:1},
+{date:'04/06', type:'t-form', label:'Form compl.', task:'Form completion — Section 1', note:'Cambridge 14 Test 1 S1', supp: S('🎧','Nghe lại 2 lần, lần 2 đọc transcript song song') + S('📚','Học 20 từ: số, địa chỉ, tên riêng thường gặp'), phase:1},
+{date:'06/06', type:'t-note', label:'Note compl.', task:'Note completion — Section 2', note:'Cambridge 15 Test 1 S2', supp: S('✍️','Shadowing 10 phút đoạn vừa nghe') + S('📝','Ghi lại 10 synonym hay gặp trong bài'), phase:1},
+{w:2, phase:1},
+{date:'09/06', type:'t-test', label:'Mini test', task:'S1 + S2 mini test có bấm giờ', note:'Cambridge 16 Test 1 S1+S2 — strict timing', supp: S('📝','So sánh điểm trước vs sau 1 tuần') + S('🎧','Nghe lại transcript toàn bộ không nhìn đáp án'), phase:1},
+{date:'11/06', type:'t-mc', label:'Multiple Ch.', task:'Multiple choice — Section 3', note:'Cambridge 13 Test 1 S3 — focus loại trừ sai', supp: S('📝','Ghi 10 paraphrase dùng trong đáp án MC') + S('🎧','Nghe lại, gạch signposting words'), phase:1},
+{date:'13/06', type:'t-match', label:'Matching', task:'Matching — biến thể từ vựng', note:'Cambridge 15 Test 2 S2 — nhận ra paraphrase', supp: S('📝','Ghi 15 cặp synonym hay gặp') + S('🎧','Nghe lại 2 lần phần matching'), phase:1},
+{w:3, phase:1},
+{date:'16/06', type:'t-test', label:'Full test', task:'Full test 4 sections — Cambridge 15 T2', note:'Mục tiêu: 28/40', supp: S('📊','Ghi điểm + dạng bài sai vào bảng theo dõi') + S('📖','Đọc transcript S3+S4 kỹ'), phase:1},
+{date:'18/06', type:'t-map', label:'Map/Plan', task:'Map/Plan labelling — Section 2', note:'Cambridge 14 Test 1 S2', supp: S('📝','Học từ chỉ vị trí: opposite, adjacent, leading to…') + S('🎧','Nghe lại, vẽ lại sơ đồ theo lời nghe'), phase:1},
+{date:'20/06', type:'t-sent', label:'Sent. Compl.', task:'Sentence completion — word limit rules', note:'Cambridge 13 Test 4 S2 — no more than 2 words', supp: S('📝','Ghi lại 20 từ hay bị miss khi nghe') + S('🎧','Nghe và viết chính tả: 10 câu dictation'), phase:1},
+{w:4, phase:1},
+{date:'23/06', type:'t-test', label:'Full test', task:'Full test — Cambridge 16 T2', note:'Mục tiêu: 29/40', supp: S('📊','So sánh điểm vs tuần 1') + S('📖','Đọc transcript toàn bộ, highlight paraphrase'), phase:1},
+{date:'25/06', type:'t-flow', label:'Flow/Table', task:'Flow chart completion — Section 4', note:'Cambridge 17 Test 1 S4', supp: S('📝','Ghi cấu trúc bài giảng: intro → points → conclusion') + S('🎧','Nghe lại S4 và note cấu trúc'), phase:1},
+{date:'27/06', type:'t-sent', label:'Sent. Compl.', task:'Sentence + Flow combo drill', note:'Cambridge 14 Test 3 S4 + Cambridge 15 T4 S4', supp: S('🎧','Nghe Coursera lecture 20 phút — ghi note') + S('📚','Học 20 từ học thuật: research, analyze, conclude'), phase:1},
+{w:5, phase:1},
+{date:'30/06', type:'t-test', label:'Full test', task:'Full test — Cambridge 17 T2', note:'Mục tiêu: 30/40', supp: S('📊','Ghi điểm vào bảng tiến độ — tổng kết P1') + S('📖','Đọc kỹ transcript S3+S4'), phase:1},
+{date:'02/07', type:'t-mc', label:'Multiple Ch.', task:'MC nâng cao — nhận diện distractor', note:'Cambridge 18 Test 1 S3 — focus bẫy đổi ý', supp: S('📝','Ghi 10 cụm từ signal change of mind') + S('🎧','Nghe lại x1.05 speed sau khi làm'), phase:2},
+{date:'04/07', type:'t-form', label:'Form + Note', task:'Form + Note speed drill', note:'Làm S1+S2 liên tiếp trong 20 phút', supp: S('🎧','Nghe BBC Radio 4 Documentary 20 phút') + S('📚','Học 20 từ chủ đề: housing, services, community'), phase:2},
+{w:6, phase:2},
+{date:'07/07', type:'t-flow', label:'Flow/Table', task:'Flow + Table nâng cao combo', note:'Cambridge 19 T1 S4 + Cambridge 20 T1 S4', supp: S('📖','Đọc về academic lecture signposting') + S('🃏','Anki: ôn 120 từ'), phase:2},
+{date:'09/07', type:'t-map', label:'Map/Plan', task:'Map nâng cao — phức tạp nhiều điểm', note:'Cambridge 19 T2 S2 + Cambridge 20 T2 S2', supp: S('📝','Học thêm từ vị trí: to the left/right of, facing, runs along') + S('🎧','Nghe lại x1.05 speed'), phase:2},
+{date:'11/07', type:'t-mixed', label:'Mixed drill', task:'Tất cả 7 dạng bài — mini drill', note:'2-3 câu mỗi dạng, không dừng', supp: S('📚','Học 20 từ chủ đề: technology, environment') + S('🎧','Nghe connected speech examples 15 phút'), phase:2},
+{w:7, phase:2},
+{date:'14/07', type:'t-flow', label:'Flow/Table', task:'Flow chart + Diagram combo', note:'Cambridge 18 T3 + diagram nếu có', supp: S('📖','Đọc: how to predict in Section 4') + S('✍️','Shadowing S4 lecture 15 phút'), phase:2},
+{date:'16/07', type:'t-match', label:'Matching', task:'Matching drill — 3 bài liên tiếp', note:'Cambridge 14, 15, 16 S2 Matching', supp: S('📝','Ghi signposting: "however", "on the other hand", "in contrast"') + S('🎧','Nghe lại x1.1 speed'), phase:2},
+{date:'18/07', type:'t-map', label:'Map/Plan', task:'Map — thi thử nhiều loại plan', note:'Cambridge 19 T3 S2 + tìm đề có sơ đồ tòa nhà', supp: S('📚','Học 15 từ kiến trúc, địa lý: corridor, entrance, block') + S('✍️','Vẽ lại sơ đồ sau khi nghe, so với đáp án'), phase:2},
+{w:8, phase:2},
+{date:'21/07', type:'t-flow', label:'Flow/Table', task:'Table completion intensive', note:'3 bài table completion liên tiếp', supp: S('📚','Học 20 từ học thuật chủ đề science, research') + S('🎧','Nghe x1.1 sau khi làm xong'), phase:2},
+{date:'23/07', type:'t-mc', label:'Multiple Ch.', task:'MC nâng cao — S1+S3 không dừng', note:'Chọn đề chưa làm, strict timing', supp: S('📝','Ghi lại: bao nhiêu câu sai vì không nghe, vì hiểu sai?') + S('🎬','Xem video: Distractor tactics in IELTS Listening'), phase:2},
+{date:'25/07', type:'t-sent', label:'Sent. Compl.', task:'Sentence + Flow nâng cao — S4 marathon', note:'4 bài S4 liên tiếp: Cambridge 17-20', supp: S('📖','Đọc transcript S4: gạch tất cả signpost words') + S('✍️','Shadowing 1 S4 lecture toàn bộ'), phase:2},
+{w:9, phase:2},
+{date:'28/07', type:'t-form', label:'Form + Note', task:'Form + Note speed — 3 bài S1 liên tiếp', note:'Tập predict trước 40 giây', supp: S('📝','Spelling drill: 50 từ khó hay gặp') + S('🎧','Nghe số điện thoại, mã zip, tên — dictation'), phase:2},
+{date:'30/07', type:'t-mc', label:'Multiple Ch.', task:'MC intensive — S3 marathon', note:'5 bài S3 trong ngày: không dừng', supp: S('📝','Paraphrase bank: thêm 20 cặp mới') + S('🎧','Nghe lại x1.1'), phase:2},
+{date:'01/08', type:'t-sent', label:'Sent. Compl.', task:'Sentence + Note toàn phần', note:'Cambridge test chưa dùng S2+S4', supp: S('🎧','Nghe podcast học thuật 30 phút: ghi note') + S('📝','Tổng kết lỗi spelling 2 tháng — chuẩn bị P3'), phase:3},
+{w:10, phase:3},
+{date:'04/08', type:'t-review', label:'Ôn tổng hợp', task:'Ôn tổng hợp dạng bài theo bảng yếu', note:'Chỉ làm dạng bài có tỉ lệ sai > 30%', supp: S('🎬','Xem 2 video chiến thuật nâng band') + S('📝','Chuẩn bị mindset cho giai đoạn chiến thuật'), phase:3},
+{date:'06/08', type:'t-mixed', label:'Speed drill', task:'Speed drill — S1+S2 tập trung accuracy', note:'3 sets S1+S2, mỗi set 20 phút', supp: S('📝','Spelling accuracy: không được sai 1 từ') + S('🎧','Nghe lại x1.1 sau mỗi set'), phase:3},
+{date:'08/08', type:'t-mc', label:'Multiple Ch.', task:'MC + Matching intensive cuối cùng', note:'4 bài S3 chưa làm bao giờ', supp: S('🃏','Anki cuối: ôn 300+ từ') + S('📚','Học 10 từ học thuật còn thiếu'), phase:3},
+{w:11, phase:3},
+{date:'11/08', type:'t-test', label:'Full test #1', task:'Mock test #1 — điều kiện thi thật', note:'Không dừng, không làm lại, tính giờ nghiêm ngặt. Mục tiêu: 35/40', supp: S('📊','Phân tích từng câu sai sau khi làm') + S('📖','Đọc transcript kỹ lưỡng'), phase:3},
+{date:'13/08', type:'t-mixed', label:'Targeted', task:'Targeted drill — dạng bài yếu sau mock 1', note:'Tập trung 90 phút vào đúng điểm yếu', supp: S('🎧','Nghe x1.1 toàn bộ phần drill') + S('📝','10 câu dictation chuyên biệt'), phase:3},
+{date:'15/08', type:'t-review', label:'Ôn tổng hợp', task:'Mini drill tất cả 7 dạng bài', note:'5 câu mỗi dạng, tính giờ nghiêm ngặt', supp: S('📝','Danh sách "không bao giờ quên" — top tips') + S('🃏','Anki final round: ôn toàn bộ'), phase:3},
+{w:12, phase:3},
+{date:'18/08', type:'t-mixed', label:'Light drill', task:'Light practice — giữ phong độ', note:'1 full test nhẹ nhàng S1-S4', supp: S('🎧','Nghe TED Talk 20 phút — không áp lực') + S('📝','Review paraphrase bank lần cuối'), phase:3},
+{date:'20/08', type:'t-review', label:'Vocab final', task:'Ôn từ vựng toàn bộ 3 tháng', note:'Anki full review + paraphrase bank', supp: S('🃏','Anki session dài 45 phút') + S('📝','Viết lại 30 từ quan trọng nhất từ trí nhớ'), phase:3},
+{date:'22/08', type:'t-test', label:'Full test #2', task:'Mock test #2 — exam conditions', note:'Mục tiêu: 36/40', supp: S('📊','So sánh mock 1 vs mock 2') + S('📖','Đọc transcript kỹ'), phase:3},
+{w:13, phase:3},
+{date:'25/08', type:'t-review', label:'Targeted', task:'Ôn dạng bài yếu nhất còn lại', note:'Chỉ làm đúng dạng bài vẫn còn lỗi', supp: S('📝','10 câu drill cuối cùng dạng đó') + S('🎧','Nghe lại x1.1'), phase:3},
+{date:'27/08', type:'t-review', label:'Final tips', task:'Ôn lại 10 chiến thuật quan trọng nhất', note:'Chỉ đọc notes, không làm đề', supp: S('📝','Đọc lại "bẫy hay gặp" đã ghi từ đầu') + S('📋','Xác nhận địa điểm thi, giờ thi'), phase:3},
+{date:'29/08', type:'t-mixed', label:'Pre-test', task:'Nghe nhẹ 20 phút — warm up', note:'1 Section 1 quen thuộc, đừng làm gì mới', supp: S('🍽️','Ăn sáng đủ chất, không cà phê quá nhiều') + S('📋','Kiểm tra đồ thi lần cuối'), phase:3},
+];
+
+function buildWeeks() {
+  const weeks = [];
+  let cur = null;
+  PLAN.forEach(item => {
+    if(item.w) {
+      if(cur) weeks.push(cur);
+      cur = {num: item.w, phase: item.phase, days: []};
+    } else {
+      cur.days.push(item);
+    }
+  });
+  if(cur) weeks.push(cur);
+  return weeks;
+}
+
+const WEEKS = buildWeeks();
+const TOTAL = PLAN.filter(d => d.date).length;
+let currentPhase = 0;
+
+function getTodayKey() {
+  const d = new Date();
+  return String(d.getDate()).padStart(2,'0') + '/' + String(d.getMonth()+1).padStart(2,'0');
+}
+
+function saveStorage() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(done)); } catch(e){}
+}
+
+function updateStats() {
+  const doneCount = Object.values(done).filter(Boolean).length;
+  const pct = Math.round(doneCount/TOTAL*100);
+  document.getElementById('s-done').innerHTML = doneCount + ' <small>buổi</small>';
+  document.getElementById('s-pct').innerHTML = pct + '<small>%</small>';
+  document.getElementById('s-left').innerHTML = (TOTAL-doneCount) + ' <small>buổi</small>';
+  document.getElementById('done-count').textContent = doneCount;
+  document.getElementById('main-progress').style.width = pct + '%';
+  const t = doneCount < 13 ? '29' : doneCount < 26 ? '33' : '36';
+  document.getElementById('s-target').innerHTML = t + '<small>/40</small>';
+}
+
+function updateWeekStats(weekEl) {
+  const btns = weekEl.querySelectorAll('.check-btn');
+  const dc = [...btns].filter(b => b.classList.contains('done')).length;
+  const pct = Math.round(dc/btns.length*100);
+  weekEl.querySelector('.mini-fill').style.width = pct+'%';
+  weekEl.querySelector('.week-pct').textContent = pct+'%';
+}
+
+const PHASE_LABELS = {1:'P1 — Nền tảng', 2:'P2 — Nâng cao', 3:'P3 — Chiến thuật'};
+const PHASE_RANGES = {1:'02/06 – 30/06', 2:'02/07 – 01/08', 3:'04/08 – 29/08'};
+const PHASE_GOALS = {1:'Mục tiêu: 30/40', 2:'Mục tiêu: 34/40', 3:'Mục tiêu: 37/40'};
+const PHASE_GOAL_CLASS = {1:'p1-goal', 2:'p2-goal', 3:'p3-goal'};
+
+function render() {
+  const body = document.getElementById('plan-body');
+  body.innerHTML = '';
+  const today = getTodayKey();
+  let lastPhase = null;
+  let phaseEl = null;
+
+  const filtered = currentPhase === 0 ? WEEKS : WEEKS.filter(w => {
+    // W5 and W9 span two phases — show if either matches
+    return w.days.some(d => d.phase === currentPhase);
+  });
+
+  filtered.forEach(week => {
+    // Determine dominant phase for header
+    const phases = [...new Set(week.days.map(d => d.phase))];
+    const dominantPhase = phases[0];
+
+    if(dominantPhase !== lastPhase) {
+      lastPhase = dominantPhase;
+      const ps = document.createElement('div');
+      ps.className = 'phase-section';
+      ps.dataset.phase = dominantPhase;
+      const ph = document.createElement('div');
+      ph.className = 'phase-header';
+      ph.innerHTML = `<span class="phase-title">${PHASE_LABELS[dominantPhase]}</span><span class="phase-range">${PHASE_RANGES[dominantPhase]}</span><span class="${PHASE_GOAL_CLASS[dominantPhase]}">${PHASE_GOALS[dominantPhase]}</span>`;
+      ps.appendChild(ph);
+      body.appendChild(ps);
+      phaseEl = ps;
+    }
+
+    const ww = document.createElement('div');
+    ww.className = 'week-wrap';
+    const firstDate = week.days[0]?.date || '';
+    const lastDate = week.days[week.days.length-1]?.date || '';
+    const doneCount = week.days.filter(d => done[d.date]).length;
+    const pct = week.days.length ? Math.round(doneCount/week.days.length*100) : 0;
+
+    const daysFiltered = currentPhase === 0 ? week.days : week.days.filter(d => d.phase === currentPhase);
+
+    ww.innerHTML = `
+      <button class="week-toggle" onclick="toggleWeek(this)">
+        <span class="wt-left">
+          <span class="week-num">W${week.num}</span>
+          <span class="week-dates">${firstDate} – ${lastDate}</span>
+        </span>
+        <span class="wt-right">
+          <div class="mini-bar"><div class="mini-fill" style="width:${pct}%"></div></div>
+          <span class="week-pct">${pct}%</span>
+          <span class="chevron">▾</span>
+        </span>
+      </button>
+      <div class="days-wrap">
+        <table class="day-table">
+          <tbody>
+            ${daysFiltered.map(d => {
+              const isToday = d.date === today;
+              const isDone = !!done[d.date];
+              const dow = DOW_MAP[d.date] || '';
+              const dowClass = dow==='T3'?'dow-t3':dow==='T5'?'dow-t5':'dow-t7';
+              return `<tr class="day-row${isDone?' done-row':''}">
+                <td class="col-date">${d.date}<span class="dow-badge ${dowClass}">${dow}</span>${isToday ? '<br><span style="color:var(--green);font-size:9px">◀ Hôm nay</span>' : ''}</td>
+                <td class="col-type"><span class="type-tag ${d.type}">${d.label}</span></td>
+                <td class="col-main">
+                  <div class="task-primary">${d.task}</div>
+                  <div class="task-sub">${d.note}</div>
+                </td>
+                <td class="col-supplement">${d.supp}</td>
+                <td class="col-check">
+                  <button class="check-btn${isDone?' done':''}" onclick="toggleDone('${d.date}',this)" aria-label="Đánh dấu hoàn thành">✓</button>
+                </td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+    if(phaseEl) phaseEl.appendChild(ww);
+  });
+  updateStats();
+}
+
+function toggleWeek(btn) {
+  const wrap = btn.nextElementSibling;
+  const chevron = btn.querySelector('.chevron');
+  const isOpen = wrap.classList.contains('open');
+  document.querySelectorAll('.days-wrap.open').forEach(el => el.classList.remove('open'));
+  document.querySelectorAll('.chevron.open').forEach(el => el.classList.remove('open'));
+  if(!isOpen) { wrap.classList.add('open'); chevron.classList.add('open'); }
+}
+
+function toggleDone(date, btn) {
+  done[date] = !done[date];
+  btn.classList.toggle('done', !!done[date]);
+  const row = btn.closest('.day-row');
+  row.classList.toggle('done-row', !!done[date]);
+  saveStorage();
+  updateStats();
+  updateWeekStats(btn.closest('.week-wrap'));
+}
+
+function filterPhase(p) {
+  currentPhase = p;
+  document.querySelectorAll('.phase-btn').forEach((b,i) => b.classList.toggle('active', i===p));
+  render();
+}
+
+render();
+
+// Auto-open today's week
+const today = getTodayKey();
+setTimeout(() => {
+  const todayRow = document.querySelector(`[onclick*="'${today}'"]`);
+  if(todayRow) {
+    const weekWrap = todayRow.closest('.week-wrap');
+    if(weekWrap) toggleWeek(weekWrap.querySelector('.week-toggle'));
+  }
+}, 50);
+</script>
+</body>
+</html>
